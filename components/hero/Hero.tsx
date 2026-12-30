@@ -1,35 +1,52 @@
 import Image from "next/image";
 import Link from "next/link";
+import slide1 from "@/public/images/hero-1.jpg";
+import slide2 from "@/public/images/hero-2.jpg";
+import slide3 from "@/public/images/hero-3.jpg";
 import statue from "@/public/images/hero-statue.jpg";
+import HeroIntro from "./HeroIntro";
 import { Monogram, Wordmark } from "./Logos";
 import styles from "./Hero.module.scss";
 
+// Ordre d'apparition : la dernière image est celle qui reste affichée.
+// Les trois premières sont provisoires et purement décoratives (alt vide).
+const SLIDES = [
+  { src: slide1, alt: "" },
+  { src: slide2, alt: "" },
+  { src: slide3, alt: "" },
+  { src: statue, alt: "Buste de statue antique couronné de fleurs, dans une lumière rosée" },
+];
+
+function Line({ children }: { children: React.ReactNode }) {
+  return (
+    <span className={styles.mask}>
+      <span data-hero="line">{children}</span>
+    </span>
+  );
+}
+
 export default function Hero() {
   return (
-    <div className={styles.hero}>
+    <HeroIntro className={styles.hero}>
       <header className={styles.header}>
         <Link href="/" className={styles.logo} aria-label="Cerebrum Studio, accueil">
-          <Monogram />
+          <Line>
+            <Monogram />
+          </Line>
         </Link>
         <p className={styles.name}>
-          Cerebrum
-          <br />
-          Studio
+          <Line>Cerebrum</Line> <Line>Studio</Line>
         </p>
         <div className={styles.intro}>
           <p>
-            Studio de developpement
-            <br />
-            creatif et interactive
+            <Line>Studio de developpement</Line> <Line>creatif et interactive</Line>
           </p>
           <p>
-            Studio de developpement
-            <br />
-            creatif et interactive
+            <Line>Studio de developpement</Line> <Line>creatif et interactive</Line>
           </p>
         </div>
         <button type="button" className={styles.menu}>
-          Menu
+          <Line>Menu</Line>
         </button>
       </header>
 
@@ -38,14 +55,12 @@ export default function Hero() {
       </h1>
 
       <div className={styles.visual}>
-        <Image
-          src={statue}
-          alt="Buste de statue antique couronné de fleurs, dans une lumière rosée"
-          fill
-          preload
-          sizes="(min-width: 768px) 33vw, 70vw"
-        />
+        {SLIDES.map(({ src, alt }) => (
+          <div key={src.src} className={styles.slide} data-hero="slide">
+            <Image src={src} alt={alt} fill loading="eager" sizes="(min-width: 768px) 33vw, 70vw" />
+          </div>
+        ))}
       </div>
-    </div>
+    </HeroIntro>
   );
 }

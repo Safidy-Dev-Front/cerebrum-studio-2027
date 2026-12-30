@@ -13,17 +13,29 @@ const M =
 
 type LogoProps = { className?: string };
 
+// x et width délimitent le masque de chaque lettre, dx décale un tracé réutilisé
+const LETTERS = [
+  { d: C, x: 31, width: 219 },
+  { d: E, x: 247, width: 415 },
+  { d: R, x: 755, width: 218 },
+  { d: E, x: 1031, width: 415, dx: 784 },
+  { d: B, x: 1535, width: 444 },
+  { d: R, x: 2064, width: 218, dx: 1309 },
+  { d: U, x: 2359, width: 395 },
+  { d: M, x: 2870, width: 699 },
+];
+
+// Chaque <svg> imbriqué rogne sa lettre : elle peut glisser sans déborder
 export function Wordmark({ className }: LogoProps) {
   return (
     <svg className={className} viewBox="32 42 3536 583" fill="currentColor" role="img" aria-label="Cerebrum">
-      <path d={C} />
-      <path d={E} />
-      <path d={R} />
-      <path d={E} transform="translate(784)" />
-      <path d={B} fillRule="evenodd" />
-      <path d={R} transform="translate(1309)" />
-      <path d={U} />
-      <path d={M} />
+      {LETTERS.map(({ d, x, width, dx = 0 }) => (
+        <svg key={x} x={x} y={41} width={width} height={585} viewBox={`${x} 41 ${width} 585`}>
+          <g data-hero="letter">
+            <path d={d} fillRule="evenodd" transform={dx ? `translate(${dx})` : undefined} />
+          </g>
+        </svg>
+      ))}
     </svg>
   );
 }
