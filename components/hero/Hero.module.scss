@@ -1,0 +1,112 @@
+@use "abstracts" as *;
+
+// Les valeurs en vw reprennent les proportions du cadre Figma
+.hero {
+  --margin: #{$space-sm};
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+
+  @include up(md) {
+    --margin: 3.2vw;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: $space-sm var(--margin) 0;
+  font-size: fluid(0.75rem, 1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-transform: uppercase;
+
+  @include up(md) {
+    position: relative;
+    height: 18.25vw;
+    padding-top: 2.2vw;
+  }
+}
+
+.logo {
+  width: 3.5rem;
+  color: $color-accent;
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  @include up(md) {
+    width: 5.2vw;
+  }
+}
+
+.name {
+  display: none;
+
+  @include up(md) {
+    display: block;
+    position: absolute;
+    left: 27.45vw;
+  }
+}
+
+.intro {
+  display: none;
+
+  @include up(md) {
+    display: grid;
+    gap: 0.75em;
+    position: absolute;
+    left: 57vw;
+  }
+}
+
+.menu {
+  // Zone de clic agrandie sans décaler le texte
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: $color-accent;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.title {
+  margin-top: $space-lg;
+  padding: 0 var(--margin);
+  line-height: 0;
+
+  svg {
+    width: 100%;
+  }
+
+  @include up(md) {
+    margin-top: 0;
+  }
+}
+
+.visual {
+  position: relative;
+  flex: 1;
+  width: 70vw;
+  min-height: 80vw;
+  margin: $space-md auto 0;
+
+  img {
+    object-fit: cover;
+    object-position: top;
+  }
+
+  @include up(md) {
+    width: 32.9vw;
+    min-height: 36vw;
+    margin-top: 2.5vw;
+  }
+}

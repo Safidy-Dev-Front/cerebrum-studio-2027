@@ -1,0 +1,40 @@
+@use "abstracts" as *;
+
+.main {
+  min-height: 100vh;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 56rem;
+  padding: 0 $space-md;
+  text-align: center;
+  pointer-events: none;
+}
+
+.title {
+  font-size: fluid(2.5rem, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin-top: $space-sm;
+  font-size: fluid(1rem, 1.25rem);
+  color: $color-muted;
+}
